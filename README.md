@@ -14,11 +14,17 @@
   <img alt="PC: Windows 10 and 11" src="https://img.shields.io/badge/PC-Windows%2010%20%7C%2011-3b82f6">
   <img alt="Headsets: PICO and Meta Quest" src="https://img.shields.io/badge/headsets-PICO%20%7C%20Meta%20Quest-14b8a6">
   <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-64748b">
+  <img alt="100% vibe coded with AI" src="https://img.shields.io/badge/100%25-vibe%20coded%20with%20AI-f97316">
 </p>
 
 > [!NOTE]
 > **NewLink is coming soon.** There is no download yet. The first public release will be published here once it is
 > polished enough for everyday play. Until then, this page shows what NewLink does and what is being worked on.
+
+> [!TIP]
+> **100% vibe coded.** Every line of NewLink, from the SteamVR driver to the headset app and this page, was written
+> with AI ([Claude Code](https://claude.com/claude-code) by Anthropic). [ImRyuma](https://github.com/ImRyuma) directs
+> the project, decides what it should do and tests every build on real headsets.
 
 <p align="center">
   <img src="docs/images/home.png" alt="NewLink home screen with a connected PICO 4 Pro, live statistics and streaming presets" width="880">
@@ -141,6 +147,12 @@ for the design, and [docs/adding-a-headset.md](docs/adding-a-headset.md) to add 
 `powershell -File tools/run-tests.ps1`.
 
 The VR Performance Logger lives in its own repository, [ImRyuma/VRPL](https://github.com/ImRyuma/VRPL).
+
+## Made with AI
+
+NewLink is a 100% vibe-coded project: the code, the tests and the documentation were written by an AI coding agent,
+[Claude Code](https://claude.com/claude-code), from ImRyuma's ideas, feedback and tests on real headsets. Claude is
+listed as a contributor for that reason. Bug reports and feedback from players are what steer the next changes.
 
 ## Privacy
 
