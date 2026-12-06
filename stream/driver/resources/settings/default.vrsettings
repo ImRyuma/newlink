@@ -1,0 +1,14 @@
+{
+  "driver_newlink": {
+    "enable": true,
+    "headsetHost": "",
+    "frameSync": 1,
+    "eyeSize": 1472,
+    "refreshRate": 90,
+    "bitrateKbps": 60000,
+    "codec": "hevc",
+    "audioDevice": "",
+    "micDevice": "",
+    "micNoiseSuppression": 1
+  }
+}

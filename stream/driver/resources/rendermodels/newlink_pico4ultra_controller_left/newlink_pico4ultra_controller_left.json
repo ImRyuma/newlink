@@ -1,0 +1,202 @@
+{
+  "components": {
+    "body": {
+      "filename": "newlink_pico4ultra_controller_left_body.obj"
+    },
+    "body1": {
+      "filename": "newlink_pico4ultra_controller_left_body1.obj"
+    },
+    "thumbstick": {
+      "filename": "newlink_pico4ultra_controller_left_thumbstick.obj",
+      "motion": {
+        "type": "joystick",
+        "controller_axis": 0,
+        "component_path": "/input/joystick",
+        "center": [
+          -0.00373,
+          -0.000714,
+          0.042609
+        ],
+        "rotate_xyz": [
+          -30.053,
+          6.0,
+          -0.503
+        ],
+        "joystick_rotation_x": [
+          10.8,
+          -10.8
+        ],
+        "joystick_rotation_y": [
+          10.8,
+          -10.8
+        ],
+        "press_translate": [
+          3.8e-05,
+          -0.00074,
+          0.000425
+        ]
+      }
+    },
+    "trigger": {
+      "filename": "newlink_pico4ultra_controller_left_trigger.obj",
+      "motion": {
+        "type": "rotate",
+        "trigger_path": "/input/trigger",
+        "controller_axis": 1,
+        "controller_axis_component": 0,
+        "pivot": [
+          0.000268,
+          -0.026874,
+          0.035062
+        ],
+        "axis": [
+          -0.994484,
+          0.008727,
+          0.104525
+        ],
+        "value_mapping": [
+          0.0,
+          14.812
+        ]
+      }
+    },
+    "button_grip": {
+      "filename": "newlink_pico4ultra_controller_left_button_grip.obj",
+      "motion": {
+        "type": "translate",
+        "component_path": "/input/grip",
+        "controller_axis": 2,
+        "axis": [
+          -0.991576,
+          -0.037859,
+          0.123868
+        ],
+        "value_mapping": [
+          -0.0,
+          0.002651
+        ]
+      }
+    },
+    "button_enter": {
+      "filename": "newlink_pico4ultra_controller_left_button_enter.obj",
+      "motion": {
+        "type": "translate",
+        "pressed_path": "/input/system/click",
+        "controller_button": 0,
+        "axis": [
+          0.044748,
+          -0.865998,
+          0.498042
+        ],
+        "value_mapping": [
+          -0.0,
+          0.000485
+        ]
+      }
+    },
+    "button_x": {
+      "filename": "newlink_pico4ultra_controller_left_button_x.obj",
+      "motion": {
+        "type": "translate",
+        "pressed_path": "/input/x/click",
+        "controller_button": 2,
+        "axis": [
+          0.044749,
+          -0.865992,
+          0.498051
+        ],
+        "value_mapping": [
+          -0.0,
+          0.000721
+        ]
+      }
+    },
+    "button_y": {
+      "filename": "newlink_pico4ultra_controller_left_button_y.obj",
+      "motion": {
+        "type": "translate",
+        "pressed_path": "/input/y/click",
+        "controller_button": 1,
+        "axis": [
+          0.044749,
+          -0.865992,
+          0.498052
+        ],
+        "value_mapping": [
+          -0.0,
+          0.001103
+        ]
+      }
+    },
+    "tip": {
+      "component_local": {
+        "origin": [
+          0.01141,
+          -0.00063,
+          0.07777
+        ],
+        "rotate_xyz": [
+          -27.94,
+          -5.97,
+          -0.63
+        ]
+      }
+    },
+    "openxr_aim": {
+      "component_local": {
+        "origin": [
+          0.01141,
+          -0.00063,
+          0.07777
+        ],
+        "rotate_xyz": [
+          -27.94,
+          -5.97,
+          -0.63
+        ]
+      }
+    },
+    "openxr_grip": {
+      "component_local": {
+        "origin": [
+          0.00995,
+          0.0347,
+          0.1147
+        ],
+        "rotate_xyz": [
+          6.03,
+          -5.97,
+          -0.63
+        ]
+      }
+    },
+    "handgrip": {
+      "component_local": {
+        "origin": [
+          0.0105,
+          0.003,
+          0.097
+        ],
+        "rotate_xyz": [
+          5.04,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    "base": {
+      "component_local": {
+        "origin": [
+          0.0071,
+          -0.0034,
+          0.1491
+        ],
+        "rotate_xyz": [
+          -0.4,
+          -180.0,
+          -0.0
+        ]
+      }
+    }
+  }
+}

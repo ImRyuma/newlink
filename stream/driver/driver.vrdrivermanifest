@@ -1,0 +1,7 @@
+{
+  "alwaysActivate": false,
+  "name": "newlink",
+  "directory": "",
+  "resourceOnly": false,
+  "hmd_presence": ["*.*"]
+}

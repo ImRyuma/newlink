@@ -1,0 +1,9 @@
+{
+  "name": "newlink",
+  "productName": "NewLink",
+  "version": "0.1.0-alpha.4",
+  "description": "Unofficial alternative to PICO Connect for PC VR streaming on PICO headsets.",
+  "main": "app/electron/main.js",
+  "license": "GPL-3.0-or-later",
+  "private": true
+}

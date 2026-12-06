@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>NewLink</title>
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="titlebar" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"><span class="ribbon r1"></span><span class="ribbon r2"></span><span class="ribbon r3"></span><span class="haze"></span></div>
+
+  <div class="stage">
+    <!-- Tab bar ornament: icons only, labels slide out on hover (visionOS style). -->
+    <nav class="ornament glass" id="nav" aria-label="Main">
+      <!-- assets/logo.svg drawn inline, so that its two links take the theme's colours (--logo-1, --logo-2). -->
+      <svg class="brand" viewBox="0 0 100 100" width="40" height="40" role="img" aria-label="NewLink">
+        <defs>
+          <clipPath id="brand-under-1-half"><polygon points="-127,-43 227,143 134,320 -220,134"/></clipPath>
+          <mask id="brand-under-1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+            <rect width="100" height="100" fill="#fff"/>
+            <g clip-path="url(#brand-under-1-half)"><rect x="39" y="38" width="44" height="24" rx="12" transform="rotate(-45 61 50)" fill="none" stroke="#000" stroke-width="16"/></g>
+          </mask>
+          <clipPath id="brand-under-2-half"><polygon points="-127,-43 227,143 320,-34 -34,-220"/></clipPath>
+          <mask id="brand-under-2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+            <rect width="100" height="100" fill="#fff"/>
+            <g clip-path="url(#brand-under-2-half)"><rect x="17" y="38" width="44" height="24" rx="12" transform="rotate(-45 39 50)" fill="none" stroke="#000" stroke-width="16"/></g>
+          </mask>
+        </defs>
+        <g mask="url(#brand-under-1)"><rect class="link-1" x="17" y="38" width="44" height="24" rx="12" transform="rotate(-45 39 50)" fill="none" stroke-width="10"/></g>
+        <g mask="url(#brand-under-2)"><rect class="link-2" x="39" y="38" width="44" height="24" rx="12" transform="rotate(-45 61 50)" fill="none" stroke-width="10"/></g>
+      </svg>
+      <button class="tab" data-page="home" aria-current="page">
+        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H10v-5.5h4V20h3.5a1 1 0 0 0 1-1v-9"/></svg>
+        <span data-i18n="app.nav.home">Home</span>
+      </button>
+      <button class="tab" data-page="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span data-i18n="app.nav.settings">Settings</span>
+      </button>
+      <button class="tab" data-page="logger">
+        <!-- VRPL's logo (ImRyuma/VRPL assets/logo.svg): a headset with a measure trace -->
+        <svg viewBox="0 0 24 24"><g transform="translate(12 12) scale(0.27) translate(-75 -77)"><path d="M38,62 Q38,50 50,50 L100,50 Q112,50 112,62 L112,92 Q112,104 100,104 L88,104 Q82,104 79,97 L75,90 L71,97 Q68,104 62,104 L50,104 Q38,104 38,92 Z" vector-effect="non-scaling-stroke"/><polyline points="50,84 62,84 70,68 80,90 88,76 100,76" vector-effect="non-scaling-stroke"/></g></svg>
+        <span data-i18n="app.nav.logger">VRPL</span>
+      </button>
+    </nav>
+
+    <main class="window glass" id="window">
+      <header class="window-head">
+        <h1 id="pageTitle">Home</h1>
+        <div class="head-right">
+          <span class="pill demo" id="demoPill" hidden data-i18n="app.demo">Demo mode</span>
+          <span class="pill status" id="statusPill"><span class="led"></span><span id="statusText"></span></span>
+          <!-- Opens the getting-started guide again (app.js, guide). -->
+          <button class="icon-btn" id="guideBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2h.01"/></svg>
+          </button>
+        </div>
+      </header>
+      <!-- A change SteamVR only takes when it starts (app.js, showRestartBanner): restart now or later. -->
+      <div class="banner" id="restartBanner" role="status" hidden>
+        <span id="restartText"></span>
+        <span class="banner-actions">
+          <button class="btn subtle" id="restartLater" type="button" data-i18n="app.restart.later">Later</button>
+          <button class="btn primary" id="restartNow" type="button" data-i18n="app.restart.now">Restart SteamVR now</button>
+        </span>
+      </div>
+
+      <!-- Home -->
+      <section class="page" data-page="home">
+        <div class="hero card">
+          <div class="device-art" id="deviceArt" aria-hidden="true"></div>
+          <div class="device-info">
+            <div class="eyebrow" data-i18n="app.home.headset">Headset</div>
+            <h2 id="hmdName">—</h2>
+            <div class="meta" id="hmdMeta"></div>
+            <div class="actions">
+              <button class="btn primary" id="steamvrBtn" data-i18n="app.home.launchSteamVR">Launch SteamVR</button>
+            </div>
+          </div>
+          <div class="battery" id="battery" aria-label="Battery">
+            <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="18"/><circle class="level" id="battRing" cx="22" cy="22" r="18"/></svg>
+            <span id="battText">—</span>
+          </div>
+        </div>
+
+        <div class="banner" id="driverBanner" hidden></div>
+        <div class="banner" id="gpuBanner" hidden></div>
+        <div class="tiles" id="tiles"></div>
+
+        <div class="section-title"><h3 data-i18n="app.home.presets">Streaming presets</h3><span class="sub" id="presetState"></span></div>
+        <div class="presets" id="presets"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="page" data-page="settings" hidden>
+        <div id="profileBar"></div>
+        <div class="segmented tabs" id="settingsTabs" role="tablist">
+          <button role="tab" data-tab="streaming" data-i18n="app.tab.streaming">Streaming</button>
+          <button role="tab" data-tab="video" data-i18n="app.tab.video">Video</button>
+          <button role="tab" data-tab="tracking" data-i18n="app.tab.tracking">Tracking</button>
+          <button role="tab" data-tab="audio" data-i18n="app.tab.audio">Audio</button>
+          <button role="tab" data-tab="general" data-i18n="app.tab.general">General</button>
+          <button role="tab" data-tab="performance" data-i18n="app.tab.performance">Performance</button>
+          <button role="tab" data-tab="diagnostics" data-i18n="app.tab.diagnostics">Diagnostics</button>
+        </div>
+        <div class="panel" data-tab="streaming"></div>
+        <div class="panel" data-tab="video" hidden></div>
+        <div class="panel" data-tab="tracking" hidden>
+          <div class="tracking-grid">
+            <div class="tracking-col" id="trackingList"></div>
+            <div class="card body-card">
+              <div class="body-head">
+                <div>
+                  <h3 data-i18n="app.tracking.body.title">Full body · PICO Motion Tracker</h3>
+                  <p class="sub" id="trackerState"></p>
+                </div>
+                <label class="switch"><input type="checkbox" id="bodySwitch" aria-label="PICO Motion Tracker"><span></span></label>
+              </div>
+              <div class="body-wrap" id="bodyWrap">
+                <svg class="figure" id="figure" viewBox="0 0 200 400" aria-hidden="true">
+                  <circle cx="100" cy="42" r="24" class="limb"/>
+                  <path class="limb" d="M100 70 L100 200"/>
+                  <path class="limb" d="M66 96 L134 96"/>
+                  <path class="limb" d="M66 96 L52 152 L44 206"/>
+                  <path class="limb" d="M134 96 L148 152 L156 206"/>
+                  <path class="limb" d="M80 196 L120 196"/>
+                  <path class="limb" d="M82 196 L86 270 L90 350"/>
+                  <path class="limb" d="M118 196 L114 270 L110 350"/>
+                </svg>
+                <div class="points" id="points"></div>
+              </div>
+              <div class="body-actions">
+                <div class="segmented small" id="bodyQuick">
+                  <button data-quick="legs" data-i18n="app.tracking.body.quick.legs">Legs</button>
+                  <button data-quick="full" data-i18n="app.tracking.body.quick.full">Full body</button>
+                  <button data-quick="none" data-i18n="app.tracking.body.quick.none">None</button>
+                </div>
+              </div>
+              <p class="note" data-i18n="app.tracking.body.note">After turning a point off, restart SteamVR for it to take effect.</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel" data-tab="audio" hidden></div>
+        <div class="panel" data-tab="general" hidden></div>
+        <div class="panel" data-tab="performance" hidden></div>
+        <div class="panel" data-tab="diagnostics" hidden></div>
+      </section>
+
+      <!-- VR Logger -->
+      <section class="page" data-page="logger" hidden>
+        <div class="card logger-card">
+          <div class="logger-icon" aria-hidden="true"><svg viewBox="0 0 150 150"><g transform="translate(75 75) scale(1.12) translate(-75 -77)"><path d="M38,62 Q38,50 50,50 L100,50 Q112,50 112,62 L112,92 Q112,104 100,104 L88,104 Q82,104 79,97 L75,90 L71,97 Q68,104 62,104 L50,104 Q38,104 38,92 Z"/><polyline points="50,84 62,84 70,68 80,90 88,76 100,76"/></g></svg></div>
+          <div>
+            <h2 data-i18n="app.logger.title">VR Performance Logger</h2>
+            <p class="sub" data-i18n="app.logger.desc">Records each VR session (frame rate, latency, network, GPU, headset) so problems can be traced afterwards.</p>
+            <p class="sub" data-i18n="app.logger.folderHint">Recorded sessions are sorted into one folder per day (year-month-day), one subfolder per session (hour-minute-second).</p>
+            <div class="meta" id="loggerMeta"></div>
+          </div>
+          <div class="logger-actions">
+            <button class="btn primary" id="viewerBtn" data-i18n="app.logger.open">Open session viewer</button>
+            <button class="btn" id="sessionsFolderBtn" data-i18n="app.logger.openFolder">Open sessions folder</button>
+          </div>
+        </div>
+        <div id="loggerOptions"></div>
+        <div class="tiles" id="loggerTiles"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast glass" id="toast" role="status" hidden></div>
+
+  <!-- Closing the window while SteamVR streams through NewLink's driver (main.js closeWanted). -->
+  <div class="modal-backdrop" id="closeDialog" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="closeTitle">
+      <h2 id="closeTitle" data-i18n="app.close.title">Close NewLink?</h2>
+      <p id="closeBody" data-i18n="app.close.body">SteamVR is running: the stream to the headset goes on without the app.</p>
+      <button class="choice hoverable" id="closeAll">
+        <strong data-i18n="app.close.all">Close everything</strong>
+        <span data-i18n="app.close.all.desc">Also closes SteamVR: the stream stops.</span>
+      </button>
+      <button class="choice hoverable" id="closeAppOnly">
+        <strong id="closeAppOnlyTitle" data-i18n="app.close.appOnly">Only the app</strong>
+        <span id="closeAppOnlyDesc" data-i18n="app.close.appOnly.desc">The stream goes on.</span>
+      </button>
+      <button class="choice hoverable" id="closeRestart">
+        <strong data-i18n="app.close.restart">Restart NewLink</strong>
+        <span id="closeRestartDesc" data-i18n="app.close.restart.desc">Closes and opens the app again.</span>
+      </button>
+      <div class="modal-actions"><button class="btn subtle" id="closeCancel" data-i18n="app.close.cancel">Cancel</button></div>
+    </div>
+  </div>
+  <!-- A headset that is not paired asks to connect: the code it shows (main.js, newlink:pair-code). -->
+  <div class="modal-backdrop" id="pairDialog" hidden>
+    <form class="modal card" role="dialog" aria-modal="true" aria-labelledby="pairTitle" id="pairForm">
+      <h2 id="pairTitle" data-i18n="app.pair.title">Pair a headset</h2>
+      <p id="pairBody"></p>
+      <input class="text-input pair-code" id="pairCode" inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Code">
+      <p class="pair-error" id="pairError" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn subtle" type="button" id="pairLater" data-i18n="app.pair.later">Later</button>
+        <button class="btn primary" type="submit" id="pairOk" data-i18n="app.pair.ok">Pair</button>
+      </div>
+    </form>
+  </div>
+  <!-- First start: offers the performance analysis of this PC (app.js, performance). -->
+  <div class="modal-backdrop" id="perfDialog" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="perfTitle">
+      <h2 id="perfTitle" data-i18n="app.perf.intro.title">Analyse this PC?</h2>
+      <p data-i18n="app.perf.intro.body">NewLink can measure what this PC streams smoothly and recommend settings for it.</p>
+      <p data-i18n="app.perf.intro.how">About a minute and a half, no headset needed.</p>
+      <div class="modal-actions">
+        <button class="btn subtle" type="button" id="perfLater" data-i18n="app.perf.intro.later">Later</button>
+        <button class="btn primary" type="button" id="perfStart" data-i18n="app.perf.intro.start">Analyse now</button>
+      </div>
+    </div>
+  </div>
+  <!-- Getting-started guide (app.js, guide): a dimmed window with a hole over the element explained, and a card. -->
+  <div class="guide" id="guide" hidden>
+    <div class="guide-spot" id="guideSpot" aria-hidden="true"></div>
+    <div class="guide-card card" id="guideCard" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-describedby="guideBody">
+      <div class="guide-count" id="guideCount"></div>
+      <h2 id="guideTitle"></h2>
+      <p id="guideBody"></p>
+      <div class="guide-extra" id="guideExtra" hidden></div>
+      <div class="guide-actions">
+        <button class="btn subtle link" type="button" id="guideSkip"></button>
+        <span class="guide-grow"></span>
+        <button class="btn subtle" type="button" id="guideBack"></button>
+        <button class="btn primary" type="button" id="guideNext"></button>
+      </div>
+    </div>
+  </div>
+  <!-- Questions asked by the app (app.js ask()), in place of Windows' message boxes. -->
+  <div class="modal-backdrop" id="askDialog" hidden>
+    <div class="modal card" role="alertdialog" aria-modal="true" aria-describedby="askBody">
+      <p class="ask-body" id="askBody"></p>
+      <div class="modal-actions">
+        <button class="btn subtle" type="button" id="askCancel" data-i18n="app.ask.cancel">Cancel</button>
+        <button class="btn primary" type="button" id="askOk" data-i18n="app.ask.ok">Continue</button>
+      </div>
+    </div>
+  </div>
+  <script src="../../src/device/models.js"></script>
+  <script src="../../src/presets/sets.js"></script>
+  <script src="../../src/update/update.js"></script>
+  <script src="../../src/config/performance-verdict.js"></script>
+  <script src="../../src/config/guide.js"></script>
+  <script src="demo-bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

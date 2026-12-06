@@ -1,0 +1,6 @@
+newmtl body
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 40
+map_Kd newlink_pico4_controller_left_tex1.png

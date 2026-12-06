@@ -1,0 +1,203 @@
+{
+  "_comment": "NewLink streaming presets. Bitrates are totals for both eyes in Mb/s. Sharpening is applied on the PC to the full-size picture before encoding (game.sharpenRate, 0: off). All render 2208 px per eye (HD): larger renders cost frames (about 46 fps at 2704 px in VRChat on an RTX 4070 laptop GPU) for no visible gain once encoded. They differ by the encoded size: 2208 px gave the sharpest picture in a PICO 4 Pro (2026-12-05), 2048 px with the sharp zone following the eyes stayed clean, 1472 px with a narrow 1:1 zone and the headset's super resolution on the expanded picture is softer away from the zone. Sharpening at 60 %: stronger added halos without more detail. 'tested' holds what was measured with SteamVR + NewLink.",
+  "presets": [
+    {
+      "id": "sharpest",
+      "name": "Sharpest (recommended)",
+      "description": "HD sent at full size, 200 Mb/s. The sharpest picture, text included; needs a strong 5/6 GHz link.",
+      "settings": {
+        "game.resolution": "hd",
+        "game.bitrate.hd": 200,
+        "game.foveated": false,
+        "game.edgeCompression": false,
+        "game.sharpenRate": 60
+      },
+      "tested": {
+        "engine": "newlink",
+        "headset": "PICO 4 Pro",
+        "date": "2026-12-05",
+        "encode_px": 2208
+      }
+    },
+    {
+      "id": "balanced",
+      "name": "Balanced",
+      "description": "HD sent at 2048 px, 160 Mb/s, the sharp zone follows the eyes. Nearly as sharp, a little lighter on the link and the headset.",
+      "settings": {
+        "game.resolution": "hd",
+        "game.bitrate.hd": 160,
+        "game.foveated": true,
+        "game.edgeCompression": false,
+        "game.foveaPreset": "custom",
+        "game.foveaSize": 50,
+        "game.foveaQuality": 70,
+        "game.sharpenRate": 60
+      },
+      "tested": {
+        "engine": "newlink",
+        "headset": "PICO 4 Pro",
+        "date": "2026-12-05",
+        "encode_px": 2048
+      }
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "description": "HD sent at 1472 px, 120 Mb/s, the sharp zone follows the eyes. For a weaker Wi-Fi link: text away from where you look is softer.",
+      "settings": {
+        "game.resolution": "hd",
+        "game.bitrate.hd": 120,
+        "game.foveated": true,
+        "game.edgeCompression": false,
+        "game.foveaPreset": "custom",
+        "game.foveaSize": 25,
+        "game.foveaQuality": 10,
+        "game.sharpenRate": 60
+      },
+      "tested": {
+        "engine": "newlink",
+        "headset": "PICO 4 Pro",
+        "date": "2026-12-05",
+        "encode_px": 1472
+      }
+    }
+  ],
+  "_sets_comment": "Per-model sets replace the default presets for the models they list (src/presets/sets.js). Quest 2 and Quest Pro (XR2 Gen 1, about 1800 px panels and a narrower field of view than the PICO 4 Pro, so the same width gives about 15 % more pixels per degree): 1920 px renders, 1728 px sent at full size looked good on a Quest Pro (tester, 2026-12-05). Quest 3 and 3S (XR2 Gen 2): the PICO's 2208 px on a Quest 3, 1920 px on a Quest 3S whose panel is the Quest 2's. No PICO NGSR on Quest: the compositor's quality super-sampling and sharpening plus the app's own sharpening stand in for it. Only the Quest Pro tracks the eyes, so the others compress the edges around a fixed sharp zone (like ALVR's foveated encoding).",
+  "sets": [
+    {
+      "id": "quest-xr2",
+      "models": [
+        "quest2",
+        "questpro"
+      ],
+      "presets": [
+        {
+          "id": "sharpest",
+          "name": "Sharpest (recommended)",
+          "description": "Rendered at 1920 px and sent at full size, 150 Mb/s. The sharpest picture on a Quest 2 or Quest Pro, text included; needs a strong 5/6 GHz link.",
+          "settings": {
+            "game.resolution": "sd",
+            "game.bitrate.sd": 150,
+            "game.foveated": false,
+            "game.edgeCompression": false,
+            "game.sharpenRate": 60
+          }
+        },
+        {
+          "id": "balanced",
+          "name": "Balanced",
+          "description": "Rendered at 1920 px, sent at 1616 px, 120 Mb/s. The sharp zone follows your eyes on a Quest Pro and stays in the middle on a Quest 2.",
+          "settings": {
+            "game.resolution": "sd",
+            "game.bitrate.sd": 120,
+            "game.foveated": false,
+            "game.edgeCompression": true,
+            "game.foveaPreset": "custom",
+            "game.foveaSize": 40,
+            "game.foveaQuality": 45,
+            "game.sharpenRate": 60
+          },
+          "byModel": {
+            "questpro": {
+              "game.foveated": true,
+              "game.edgeCompression": false
+            }
+          }
+        },
+        {
+          "id": "light",
+          "name": "Light",
+          "description": "Rendered at 1728 px, sent at 1312 px, 80 Mb/s. For a weaker Wi-Fi link: softer away from the sharp zone.",
+          "settings": {
+            "game.resolution": "smooth",
+            "game.bitrate.smooth": 80,
+            "game.foveated": false,
+            "game.edgeCompression": true,
+            "game.foveaPreset": "custom",
+            "game.foveaSize": 25,
+            "game.foveaQuality": 35,
+            "game.sharpenRate": 60
+          },
+          "byModel": {
+            "questpro": {
+              "game.foveated": true,
+              "game.edgeCompression": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "quest-xr2g2",
+      "models": [
+        "quest3",
+        "quest3s"
+      ],
+      "presets": [
+        {
+          "id": "sharpest",
+          "name": "Sharpest (recommended)",
+          "description": "Rendered at 2208 px on a Quest 3 (1920 px on a Quest 3S) and sent at full size, 200 Mb/s. The sharpest picture, text included; needs a strong 5/6 GHz link.",
+          "settings": {
+            "game.resolution": "hd",
+            "game.bitrate.hd": 200,
+            "game.foveated": false,
+            "game.edgeCompression": false,
+            "game.sharpenRate": 60
+          },
+          "byModel": {
+            "quest3s": {
+              "game.resolution": "sd",
+              "game.bitrate.hd": null,
+              "game.bitrate.sd": 200
+            }
+          }
+        },
+        {
+          "id": "balanced",
+          "name": "Balanced",
+          "description": "Sent at 1856 px on a Quest 3 (1616 px on a Quest 3S), 160 Mb/s, with the edges compressed around a sharp middle. Nearly as sharp, lighter on the link.",
+          "settings": {
+            "game.resolution": "hd",
+            "game.bitrate.hd": 160,
+            "game.foveated": false,
+            "game.edgeCompression": true,
+            "game.foveaPreset": "custom",
+            "game.foveaSize": 40,
+            "game.foveaQuality": 45,
+            "game.sharpenRate": 60
+          },
+          "byModel": {
+            "quest3s": {
+              "game.resolution": "sd",
+              "game.bitrate.hd": null,
+              "game.bitrate.sd": 160
+            }
+          }
+        },
+        {
+          "id": "light",
+          "name": "Light",
+          "description": "Sent at 1472 px on a Quest 3 (1280 px on a Quest 3S), 100 Mb/s. For a weaker Wi-Fi link: softer towards the edges.",
+          "settings": {
+            "game.resolution": "hd",
+            "game.bitrate.hd": 100,
+            "game.foveated": false,
+            "game.edgeCompression": true,
+            "game.foveaPreset": "custom",
+            "game.foveaSize": 25,
+            "game.foveaQuality": 10,
+            "game.sharpenRate": 60
+          },
+          "byModel": {
+            "quest3s": {
+              "game.resolution": "sd",
+              "game.bitrate.hd": null,
+              "game.bitrate.sd": 100
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

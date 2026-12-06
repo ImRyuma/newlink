@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- NewLink logo for 16-24 px: thicker strokes so the links stay readable. SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <clipPath id="under-1-half"><polygon points="-127,-43 227,143 134,320 -220,134"/></clipPath>
+    <mask id="under-1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <g clip-path="url(#under-1-half)"><rect x="39" y="38" width="44" height="24" rx="12" transform="rotate(-45 61 50)" fill="none" stroke="#000" stroke-width="20"/></g>
+    </mask>
+    <clipPath id="under-2-half"><polygon points="-127,-43 227,143 320,-34 -34,-220"/></clipPath>
+    <mask id="under-2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <g clip-path="url(#under-2-half)"><rect x="17" y="38" width="44" height="24" rx="12" transform="rotate(-45 39 50)" fill="none" stroke="#000" stroke-width="20"/></g>
+    </mask>
+  </defs>
+  <g mask="url(#under-1)"><rect x="17" y="38" width="44" height="24" rx="12" transform="rotate(-45 39 50)" fill="none" stroke="#6A7FF8" stroke-width="14"/></g>
+  <g mask="url(#under-2)"><rect x="39" y="38" width="44" height="24" rx="12" transform="rotate(-45 61 50)" fill="none" stroke="#A57CF2" stroke-width="14"/></g>
+</svg>

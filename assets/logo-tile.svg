@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- NewLink headset app launcher icon: the logo on a night-blue square tile (the PICO library shows square tiles).
+       SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1D45"/><stop offset="1" stop-color="#0C0C1E"/></linearGradient></defs>
+  <rect width="100" height="100" fill="url(#night)"/>
+  <g transform="translate(14 14) scale(.72)">
+    <defs>
+      <clipPath id="under-1-half"><polygon points="-127,-43 227,143 134,320 -220,134"/></clipPath>
+      <mask id="under-1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <rect width="100" height="100" fill="#fff"/>
+        <g clip-path="url(#under-1-half)"><rect x="39" y="38" width="44" height="24" rx="12" transform="rotate(-45 61 50)" fill="none" stroke="#000" stroke-width="17"/></g>
+      </mask>
+      <clipPath id="under-2-half"><polygon points="-127,-43 227,143 320,-34 -34,-220"/></clipPath>
+      <mask id="under-2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <rect width="100" height="100" fill="#fff"/>
+        <g clip-path="url(#under-2-half)"><rect x="17" y="38" width="44" height="24" rx="12" transform="rotate(-45 39 50)" fill="none" stroke="#000" stroke-width="17"/></g>
+      </mask>
+    </defs>
+    <g mask="url(#under-1)"><rect x="17" y="38" width="44" height="24" rx="12" transform="rotate(-45 39 50)" fill="none" stroke="#7C90FF" stroke-width="10"/></g>
+    <g mask="url(#under-2)"><rect x="39" y="38" width="44" height="24" rx="12" transform="rotate(-45 61 50)" fill="none" stroke="#B48CFF" stroke-width="10"/></g>
+  </g>
+</svg>

@@ -1,0 +1,191 @@
+{
+  "components": {
+    "body": {
+      "filename": "newlink_pico4_controller_left_body.obj"
+    },
+    "body1": {
+      "filename": "newlink_pico4_controller_left_body1.obj"
+    },
+    "thumbstick": {
+      "filename": "newlink_pico4_controller_left_thumbstick.obj",
+      "motion": {
+        "type": "joystick",
+        "controller_axis": 0,
+        "component_path": "/input/joystick",
+        "center": [
+          0.003963,
+          -0.002014,
+          0.047692
+        ],
+        "rotate_xyz": [
+          -30.084,
+          0.027,
+          0.022
+        ],
+        "joystick_rotation_x": [
+          20.7,
+          -20.7
+        ],
+        "joystick_rotation_y": [
+          20.7,
+          -20.7
+        ],
+        "press_translate": [
+          0.0,
+          -0.000747,
+          0.000433
+        ]
+      }
+    },
+    "button_grip": {
+      "filename": "newlink_pico4_controller_left_button_grip.obj",
+      "motion": {
+        "type": "rotate",
+        "trigger_path": "/input/grip",
+        "controller_axis": 2,
+        "controller_axis_component": 0,
+        "pivot": [
+          0.016722,
+          -0.018066,
+          0.08299
+        ],
+        "axis": [
+          0.000592,
+          -0.421288,
+          0.906927
+        ],
+        "value_mapping": [
+          0.0,
+          11.184
+        ]
+      }
+    },
+    "trigger": {
+      "filename": "newlink_pico4_controller_left_trigger.obj",
+      "motion": {
+        "type": "rotate",
+        "trigger_path": "/input/trigger",
+        "controller_axis": 1,
+        "controller_axis_component": 0,
+        "pivot": [
+          0.00837,
+          -0.023226,
+          0.037078
+        ],
+        "axis": [
+          -1.0,
+          -0.000392,
+          0.000471
+        ],
+        "value_mapping": [
+          0.0,
+          15.673
+        ]
+      }
+    },
+    "button_x": {
+      "filename": "newlink_pico4_controller_left_button_x.obj",
+      "motion": {
+        "type": "translate",
+        "pressed_path": "/input/x/click",
+        "controller_button": 2,
+        "axis": [
+          0.000575,
+          -0.865291,
+          0.50127
+        ],
+        "value_mapping": [
+          -0.0,
+          0.001288
+        ]
+      }
+    },
+    "button_y": {
+      "filename": "newlink_pico4_controller_left_button_y.obj",
+      "motion": {
+        "type": "translate",
+        "pressed_path": "/input/y/click",
+        "controller_button": 1,
+        "axis": [
+          0.000567,
+          -0.865299,
+          0.501256
+        ],
+        "value_mapping": [
+          -0.0,
+          0.001647
+        ]
+      }
+    },
+    "tip": {
+      "component_local": {
+        "origin": [
+          0.01141,
+          -0.00063,
+          0.07777
+        ],
+        "rotate_xyz": [
+          -27.94,
+          -5.97,
+          -0.63
+        ]
+      }
+    },
+    "openxr_aim": {
+      "component_local": {
+        "origin": [
+          0.01141,
+          -0.00063,
+          0.07777
+        ],
+        "rotate_xyz": [
+          -27.94,
+          -5.97,
+          -0.63
+        ]
+      }
+    },
+    "openxr_grip": {
+      "component_local": {
+        "origin": [
+          0.00995,
+          0.0347,
+          0.1147
+        ],
+        "rotate_xyz": [
+          6.03,
+          -5.97,
+          -0.63
+        ]
+      }
+    },
+    "handgrip": {
+      "component_local": {
+        "origin": [
+          0.0124,
+          0.003,
+          0.097
+        ],
+        "rotate_xyz": [
+          5.04,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    "base": {
+      "component_local": {
+        "origin": [
+          0.009,
+          -0.0034,
+          0.1491
+        ],
+        "rotate_xyz": [
+          -0.4,
+          -180.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

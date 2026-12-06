@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NewLink headset app (prototype): a floating window and an immersive stream activity, both native code; see
+     stream/headset/README.md. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:metavr="http://schemas.meta.com/metavr-sdk"
+    package="io.github.imryuma.newlink"
+    android:versionCode="54"
+    android:versionName="0.1.53"
+    android:installLocation="auto">
+
+  <!-- minSdk 29: PICO 4 runs Android 10. targetSdk 34: Meta Horizon Store requires 34 for new apps (2026). Checked for
+       Android 11-14 behaviour changes: no services, PendingIntents or custom broadcasts; the battery is read from the
+       system's sticky broadcast and Wi-Fi without SSID or location; every activity declares android:exported. -->
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+  <!-- Meta Horizon OS: a hybrid app (2D window, immersive stream) needs Horizon OS v69 or later. -->
+  <metavr:uses-metavr-sdk metavr:minSdkVersion="69" metavr:targetSdkVersion="69" />
+  <uses-feature android:glEsVersion="0x00030002" android:required="true" />
+  <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" android:version="1" />
+
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <!-- Low-latency Wi-Fi lock while streaming (src/wifi_lock.h). -->
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <!-- Meta Horizon OS: lets the low-latency Wi-Fi lock (wifi_lock.h) take effect on Quest. -->
+  <uses-permission android:name="com.oculus.permission.WIFI_LOCK" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <!-- PICO's face and eye data (PICO 4 Pro / Enterprise); unknown permissions are ignored by other headsets. -->
+  <uses-permission android:name="com.picovr.permission.FACE_TRACKING" />
+  <uses-permission android:name="com.picovr.permission.EYE_TRACKING" />
+  <!-- Hand tracking (XR_EXT_hand_tracking) on Quest; PICO asks for it with the "handtracking" entry below. -->
+  <uses-permission android:name="com.oculus.permission.HAND_TRACKING" />
+  <!-- Eye gaze for the foveated encoding on Meta headsets with eye tracking (PICO's is EYE_TRACKING above). -->
+  <uses-permission android:name="com.oculus.permission.EYE_TRACKING" />
+  <uses-feature android:name="oculus.software.eye_tracking" android:required="false" />
+  <!-- Face expressions on Meta Quest Pro (XR_FB_face_tracking2): a runtime permission, asked at the stream's start. -->
+  <uses-permission android:name="com.oculus.permission.FACE_TRACKING" />
+  <uses-feature android:name="oculus.software.face_tracking" android:required="false" />
+  <uses-feature android:name="oculus.software.handtracking" android:required="false" />
+  <!-- HTC VIVE (Wave runtime): starts its hand, eye and lip tracking services for the app. Not required, so stores
+       do not hide the app from headsets without them (HTC's own samples mark hand tracking required: check on a
+       VIVE that hands still work with required="false"). -->
+  <uses-feature android:name="wave.feature.handtracking" android:required="false" />
+  <uses-feature android:name="wave.feature.eyetracking" android:required="false" />
+  <uses-feature android:name="wave.feature.lipexpression" android:required="false" />
+  <uses-permission android:name="org.khronos.openxr.permission.OPENXR" />
+  <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM" />
+
+  <!-- Lets the Khronos OpenXR loader find the headset's runtime on Android 11 and later. -->
+  <queries>
+    <provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" />
+    <intent>
+      <action android:name="org.khronos.openxr.OpenXRRuntimeService" />
+    </intent>
+  </queries>
+
+  <application
+      android:label="NewLink"
+      android:icon="@mipmap/ic_launcher"
+      android:hasCode="true"
+      android:extractNativeLibs="true"
+      android:allowBackup="false">
+    <meta-data android:name="handtracking" android:value="1" />
+    <!-- PICO: the runtime gives the app the eyes (XR_EXT_eye_gaze_interaction) only when it declares eye tracking. -->
+    <meta-data android:name="picovr.software.eye_tracking" android:value="1" />
+    <!-- PICO Store: its upload check rejects an OpenXR app without these (the values ALVR's single APK uses). -->
+    <meta-data android:name="pvr.sdk.version" android:value="OpenXR" />
+    <meta-data android:name="pxr.sdk.version_code" android:value="5900" />
+    <!-- Meta Horizon OS: the headsets the app runs on. -->
+    <meta-data android:name="com.oculus.supportedDevices" android:value="quest2|questpro|quest3|quest3s" />
+    <!-- HTC VIVE: the VIVE library lists apps with these (the values ALVR's single APK uses on VIVE Focus 3 and XR
+         Elite). The stream needs a 6DoF headset; controllers or hands are both fine. -->
+    <meta-data android:name="minWaveSDKVersion" android:value="1" />
+    <meta-data android:name="com.htc.vr.content.NumController" android:value="1,2" />
+    <meta-data android:name="com.htc.vr.content.NumDoFController" android:value="3,6DoF" />
+    <meta-data android:name="com.htc.vr.content.NumDoFHmd" android:value="6DoF" />
+    <!-- Home: a floating window in the PICO home (PICO's 2D shell), with the PC list, the choice between SteamVR and
+         the desktop, and the PC's desktop itself. -->
+    <activity
+        android:name="android.app.NativeActivity"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:resizeableActivity="true"
+        android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode">
+      <meta-data android:name="android.app.lib_name" android:value="newlink" />
+      <meta-data android:name="pvr.vrshell.mode" android:value="1" />
+      <meta-data android:name="pico.vr.position" android:value="far" />
+      <!-- 1200 x 750 pixels at the PICO home's 200 dpi. -->
+      <layout android:defaultWidth="960dp" android:defaultHeight="600dp" />
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+        <!-- Meta Horizon OS: a 2D panel. -->
+        <category android:name="com.oculus.intent.category.2D" />
+      </intent-filter>
+    </activity>
+    <!-- SteamVR stream: immersive, started from the window. In a task of its own (taskAffinity): Meta Horizon OS treats
+         a whole task as a 2D panel when it starts from one, and never shows an immersive activity put in it. -->
+    <activity
+        android:name="io.github.imryuma.newlink.StreamActivity"
+        android:exported="false"
+        android:launchMode="singleTask"
+        android:taskAffinity="io.github.imryuma.newlink.stream"
+        android:excludeFromRecents="true"
+        android:screenOrientation="landscape"
+        android:resizeableActivity="false"
+        android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode"
+        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+      <meta-data android:name="android.app.lib_name" android:value="newlink" />
+      <meta-data android:name="pvr.app.type" android:value="vr" />
+      <intent-filter>
+        <!-- Meta Horizon OS runs the activity immersive (not in a panel) when this filter has the MAIN action, the
+             DEFAULT category and its VR category. Only on the stream: the window stays 2D. -->
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="org.khronos.openxr.intent.category.IMMERSIVE_HMD" />
+        <category android:name="com.oculus.intent.category.VR" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

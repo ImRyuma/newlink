@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.asar
+*.apk
+*.dmp
+*.log
+
+# Local-only material: research notes, analysis tools and personal notes are never published
+private/
+RAPPORT.md
+
+# Build output
+build/
+dist/
+
+# Compiler leftovers
+*.exp
+*.lib
+*.obj
+
+# Rust build output
+experimental/**/target/
+
+# Tauri shell prototype: staged interface and generated schemas
+experimental/shell-tauri/ui-dist/
+experimental/shell-tauri/gen/
+# NewLink's own controller render models (stream/tools/make_controller_models.py)
+!stream/driver/resources/rendermodels/**/*.obj
