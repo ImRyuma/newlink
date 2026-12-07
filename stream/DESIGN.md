@@ -70,4 +70,6 @@ devices. Not followed yet: the render size (`eyeSize`), set when SteamVR starts.
 2. Other headsets with the same app: Meta Quest, VIVE (standard OpenXR, vendor extensions optional).
 3. Native NVENC / AMF paths (lower latency than Media Foundation, slices, intra refresh), AV1 where the headset
    decodes it, and per-region quality (a QP map) as an alternative to the foveated warp.
-4. UDP transport with loss recovery. (Pairing with a code: done; the stream stays unencrypted on the local network.)
+4. PC to PC (`receiver/`): a second PC with its own headset and SteamVR shows the stream through its OpenXR
+   runtime, acting as a NewLink headset to the sending PC. First version: video, audio, head and controllers.
+5. UDP transport with loss recovery. (Pairing with a code: done; the stream stays unencrypted on the local network.)

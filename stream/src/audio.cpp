@@ -42,12 +42,12 @@ std::string Name(IMMDevice* d) {
   return n;
 }
 
-// Render device whose name contains `match` (case-insensitive); the default output if match is empty.
+// Render device whose name contains `match` (case-insensitive); the default output if match is empty or "*".
 ComPtr<IMMDevice> FindRender(const std::string& match, std::string* name) {
   ComPtr<IMMDeviceEnumerator> en;
   if (FAILED(CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, IID_PPV_ARGS(&en)))) return nullptr;
   ComPtr<IMMDevice> dev;
-  if (match.empty()) {
+  if (match.empty() || match == "*") {
     en->GetDefaultAudioEndpoint(eRender, eConsole, &dev);
   } else {
     ComPtr<IMMDeviceCollection> col;

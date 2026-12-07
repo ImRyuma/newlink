@@ -95,6 +95,7 @@ class AudioCapture {
 class AudioPlayback {
  public:
   ~AudioPlayback() { Stop(); }
+  // device_match: part of the output's name; "*" the default output (newlink_receiver). Empty: plays nothing.
   bool Start(const std::string& device_match, std::function<void(const std::string&)> log);
   void Stop();
   void Push(const int16_t* pcm, size_t frames);  // 48 kHz stereo

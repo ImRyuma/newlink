@@ -80,6 +80,16 @@ if (Test-Path $desktopExe) {
     New-Item -ItemType Directory -Force (Join-Path $app "desktop") | Out-Null
     Copy-Item $desktopExe (Join-Path $app "desktop") -Force
 } else { Write-Warning "desktop streamer not built: run stream\build.ps1 -Targets newlink_desktop first" }
+# PC-to-PC receiver (stream/receiver), with the Khronos OpenXR loader it needs, built by stream\build.ps1 -Targets
+# newlink_receiver (optional). Run on the PC that has the headset, not started by the app yet.
+$receiverExe = Join-Path $repo "build\stream\newlink_receiver.exe"
+if (Test-Path $receiverExe) {
+    $rdir = Join-Path $app "receiver"
+    New-Item -ItemType Directory -Force $rdir | Out-Null
+    foreach ($f in @("newlink_receiver.exe", "openxr_loader.dll", "openxr_loader.LICENSE.txt")) {
+        Copy-Item (Join-Path $repo "build\stream\$f") $rdir -Force
+    }
+} else { Write-Warning "PC receiver not built: run stream\build.ps1 -Targets newlink_receiver first" }
 # Performance analysis of the PC (Settings > Performance), built by stream\build.ps1 -Targets newlink_analyzer.
 $analyzerExe = Join-Path $repo "build\stream\newlink_analyzer.exe"
 if (Test-Path $analyzerExe) {

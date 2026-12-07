@@ -18,6 +18,7 @@ Everything committed here is in English: code, comments, messages, docs and comm
 | `stream/driver/` | `driver_newlink.dll`: `driver.cpp` (devices), `server.cpp` (stream server), `resources/` (input profiles, render models) |
 | `stream/headset/` | Headset app (C++, OpenXR, GLES 3, Android). `src/main.cpp` holds the OpenXR session and frame loop; `src/xr_vendor.cpp` lists the vendor extensions and controller profiles |
 | `stream/desktop/` | `newlink_desktop.exe`, the desktop mode |
+| `stream/receiver/` | `newlink_receiver.exe`: PC to PC. Shows the stream on a second PC's headset through its OpenXR runtime; acts as a NewLink headset to the sending PC (`stream/receiver/README.md`) |
 | `stream/tools/` | Test programs (`nl_test.cpp` streams a test picture) and `convert_webxr_controllers.py` |
 | `vrcft/` | VRCFaceTracking module |
 | `tests/` | Node tests for `src/` |
@@ -30,6 +31,7 @@ Adding a headset (Quest, VIVE...): `docs/adding-a-headset.md`. Design and roadma
 
 ```
 powershell -ExecutionPolicy Bypass -File stream/build.ps1 -Targets driver,newlink_desktop
+powershell -ExecutionPolicy Bypass -File stream/build.ps1 -Targets newlink_receiver,receiver_test   # then build\stream\receiver_test.exe
 powershell -ExecutionPolicy Bypass -File stream/headset/build.ps1 [-Install -Device <adb device>]
 powershell -ExecutionPolicy Bypass -File tools/build-app.ps1 -ElectronZip <zip> -Sha256 <hash>
 powershell -ExecutionPolicy Bypass -File tools/package.ps1   # installer (Inno Setup 6) and portable zip in dist/
